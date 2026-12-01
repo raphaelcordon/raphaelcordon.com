@@ -1,0 +1,297 @@
+const profileLinks = {
+  linkedin: 'https://www.linkedin.com/in/raphael-cordon/',
+  github: 'https://github.com/raphaelcordon',
+};
+
+const strengths = [
+  {
+    number: '01',
+    eyebrow: 'PROJECT & TECHNICAL DELIVERY',
+    title: 'Turning complex work into coordinated delivery.',
+    text: 'More than a decade leading IT projects across software, data, infrastructure, governance, and cross-functional teams.',
+    detail: 'PMP · PSM I · Agile and hybrid delivery',
+  },
+  {
+    number: '02',
+    eyebrow: 'SOFTWARE DEVELOPMENT',
+    title: 'Building maintainable software with delivery context.',
+    text: 'Hands-on .NET engineering experience, with ownership across requirements, integrations, databases, deployment, and operations.',
+    detail: 'C# · ASP.NET Core · PostgreSQL · Docker',
+  },
+];
+
+const career = [
+  {
+    period: '2024–2026',
+    title: 'Full-Stack .NET Developer',
+    organization: 'Sefit · Switzerland',
+    description: 'Product engineering, system integration, and production readiness for a regulated medical and wellness platform.',
+  },
+  {
+    period: '2021–2023',
+    title: 'Project Manager',
+    organization: 'Olympic Committee · Lausanne',
+    description: 'Business–IT delivery across data, platform, governance, and cross-functional initiatives.',
+  },
+  {
+    period: '2017–2020',
+    title: 'Project Manager / Scrum Master',
+    organization: 'BoyleSports · Ireland',
+    description: 'Software delivery across web, CRM, and retail development teams.',
+  },
+  {
+    period: '2010–2016',
+    title: 'IT Project Management and Consulting',
+    organization: 'Brazil',
+    description: 'Project, programme, PMO, infrastructure, and IT service work across large enterprise environments.',
+  },
+];
+
+const projects = [
+  {
+    name: 'Gradivo',
+    type: 'LIVE WEB APP',
+    description: 'Gradivo helps you understand your language knowledge. It isn’t a language course or a replacement for lessons.',
+    url: 'https://gradivolearn.ch',
+    thumbnail: '/projects/gradivo-logo.png',
+    technologies: ['ASP.NET Core', '.NET', 'PostgreSQL', 'Docker', 'NGinx', 'VPS'],
+  },
+];
+
+const evidenceTracks = [
+  {
+    id: 'delivery',
+    number: '01',
+    title: 'Project & technical delivery',
+    examples: [
+      {
+        title: 'E-commerce platform integration',
+        text: 'Defined integration requirements across e-commerce, media, and internal platforms, with the consumer experience in view.',
+      },
+      {
+        title: 'Coordinated releases and quality',
+        text: 'Aligned providers and partners through beta and production releases, quality assurance, and related business processes.',
+      },
+    ],
+  },
+  {
+    id: 'engineering',
+    number: '02',
+    title: 'Software development',
+    examples: [
+      {
+        title: 'Maintainable product solutions',
+        text: 'Looked beyond individual requests to understand the wider problem and propose solutions suited to long-term product development.',
+      },
+      {
+        title: 'Improved platform operations',
+        text: 'Contributed to environment separation, database and deployment processes, recovery, monitoring, documentation, and operational controls.',
+      },
+      {
+        title: 'End-to-end ownership',
+        text: 'Worked through unfamiliar technical areas and carried solutions from analysis through implementation, testing, and deployment.',
+      },
+    ],
+  },
+];
+
+const credentials = [
+  'Project Management Professional (PMP)',
+  'Professional Scrum Master I (PSM I)',
+  'ITIL v3 Foundation',
+  'Postgraduate qualification in .NET Systems Architecture with Azure',
+  'MBA in Project Management with PMI Practices',
+  'BSc in IT Management',
+];
+
+function ArrowIcon() {
+  return <span aria-hidden="true" className="arrow-icon">↗</span>;
+}
+
+function ProjectThumbnail({ project }) {
+  if (project.thumbnail) {
+    return <img className="project-thumbnail-image" src={project.thumbnail} alt={`${project.name} project thumbnail`} loading="lazy" />;
+  }
+
+  return (
+    <div className="project-thumbnail-fallback" aria-hidden="true">
+      <div className="thumb-orbit thumb-orbit-one" />
+      <div className="thumb-orbit thumb-orbit-two" />
+      <div className="thumb-window">
+        <div className="thumb-window-bar"><i /><i /><i /></div>
+        <div className="thumb-brand">G<span>.</span></div>
+        <div className="thumb-lines"><i /><i /><i /></div>
+      </div>
+      <span className="thumb-caption">LEARN · PRACTICE · GROW</span>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <main className="page-shell">
+      <div className="site-frame">
+        <header className="site-header">
+          <a className="brand" href="#top" aria-label="Raphael Cordon, home">RC<span>.</span></a>
+          <nav aria-label="Main navigation" className="main-nav">
+            <a href="#profile">Profile</a>
+            <a href="#career">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#credentials">Learning</a>
+          </nav>
+          <div className="header-socials" aria-label="Professional profiles">
+            <a href={profileLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowIcon /></a>
+            <a href={profileLinks.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowIcon /></a>
+          </div>
+        </header>
+
+        <section className="hero" id="top" aria-labelledby="hero-title">
+          <div className="hero-copy" id="profile">
+            <p className="eyebrow"><span className="status-dot" /> IT PROFESSIONAL <span className="eyebrow-separator">·</span> SWITZERLAND</p>
+            <h1 id="hero-title">Raphael Cordon</h1>
+            <p className="hero-headline">IT project leadership<br className="desktop-break" /> and hands-on software development.</p>
+            <p className="hero-description">Nearly two decades in IT, with over 10 years in project leadership and hands-on .NET development experience.</p>
+          </div>
+        </section>
+
+        <section className="track-grid" aria-label="Professional focus areas">
+          {strengths.map((track) => (
+            <article className="track-card" key={track.number}>
+              <div className="track-topline">
+                <span className="track-number">{track.number}</span>
+                <span className="track-eyebrow">{track.eyebrow}</span>
+                <span className="track-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h2>{track.title}</h2>
+              <p>{track.text}</p>
+              <div className="track-footer"><span className="track-detail">{track.detail}</span></div>
+            </article>
+          ))}
+        </section>
+
+        <section className="content-section career-section" id="career" aria-labelledby="career-title">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">A CONTINUOUS IT CAREER</p>
+              <h2 id="career-title">Experience across disciplines<span>.</span></h2>
+            </div>
+            <p className="section-intro">Project leadership and software development are complementary parts of one career in technology.</p>
+          </div>
+          <ol className="career-list">
+            {career.map((role) => (
+              <li className="career-item" key={role.title}>
+                <div className="career-period">{role.period}</div>
+                <div className="career-marker" aria-hidden="true"><span /></div>
+                <div className="career-copy">
+                  <h3>{role.title}</h3>
+                  <p className="career-organization">{role.organization}</p>
+                  <p className="career-description">{role.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="content-section projects-section" id="projects" aria-labelledby="projects-title">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">PERSONAL WORK</p>
+              <h2 id="projects-title">Projects in practice<span>.</span></h2>
+            </div>
+            <p className="section-intro">A curated set of live products and public work. Every project link opens separately.</p>
+          </div>
+          <div className="project-grid">
+            {projects.map((project) => (
+              <article className="project-card" key={project.name}>
+                <ProjectThumbnail project={project} />
+                <div className="project-card-body">
+                  <div className="project-card-topline">
+                    <span className="project-type">{project.type}</span>
+                    <span className="project-status"><i /> Live</span>
+                  </div>
+                  <h3>{project.name}</h3>
+                  <p className="project-description">{project.description}</p>
+                  <ul className="technology-list" aria-label={`${project.name} technologies`}>
+                    {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                  </ul>
+                  <div className="project-links">
+                    <a href={project.url} target="_blank" rel="noopener noreferrer">Visit live project <ArrowIcon /></a>
+                    {project.repository && <a href={project.repository} target="_blank" rel="noopener noreferrer">Source code <ArrowIcon /></a>}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section evidence-section" id="evidence" aria-labelledby="evidence-title">
+          <div className="section-heading evidence-heading">
+            <div>
+              <p className="section-kicker">OPTIONAL DETAIL</p>
+              <h2 id="evidence-title">Selected evidence<span>.</span></h2>
+            </div>
+            <p className="section-intro">Open a track for a few brief examples. The main experience flow stays above.</p>
+          </div>
+          <div className="evidence-switcher">
+            {evidenceTracks.map((track) => (
+              <details className="evidence-disclosure" name="evidence-tracks" key={track.id}>
+                <summary>
+                  <span className="evidence-number">{track.number}</span>
+                  <span className="evidence-track-title">{track.title}</span>
+                  <span className="evidence-toggle" aria-hidden="true">+</span>
+                </summary>
+                <div className="evidence-examples">
+                  {track.examples.map((example) => (
+                    <article className="evidence-example" key={example.title}>
+                      <h3>{example.title}</h3>
+                      <p>{example.text}</p>
+                    </article>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section credentials-section" id="credentials" aria-labelledby="credentials-title">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">CREDENTIALS & CONTINUOUS LEARNING</p>
+              <h2 id="credentials-title">Learning, applied<span>.</span></h2>
+            </div>
+            <p className="section-intro">A curated selection of formal qualifications and ongoing learning. Supporting certificates can be linked here.</p>
+          </div>
+          <div className="credentials-layout">
+            <div className="credential-list" aria-label="Formal qualifications and certifications">
+              {credentials.map((credential) => <div className="credential-row" key={credential}><span className="credential-check">✓</span>{credential}</div>)}
+            </div>
+            <aside className="learning-panel">
+              <p className="panel-label">ADDITIONAL LEARNING</p>
+              <h3>Small steps, consistent progress.</h3>
+              <div className="learning-group">
+                <span>GERMAN</span>
+                <p>Intensive course certificates · A1.1, A1.2, A2.1, A2.2, B1.1</p>
+              </div>
+              <div className="learning-group">
+                <span>TECHNICAL COURSES</span>
+                <p>Selected Balta.io courses, grouped with certificate links</p>
+              </div>
+              <p className="pending-note">Course names and certificate links to be confirmed</p>
+            </aside>
+          </div>
+        </section>
+
+        <footer className="site-footer">
+          <span>© Raphael Cordon</span>
+          <span>Project delivery <i>·</i> Software engineering</span>
+          <div className="footer-socials">
+            <a href={profileLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowIcon /></a>
+            <a href={profileLinks.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowIcon /></a>
+          </div>
+        </footer>
+      </div>
+    </main>
+  );
+}
+
+export default App;
