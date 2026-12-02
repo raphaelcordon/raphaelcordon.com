@@ -106,12 +106,42 @@ const evidenceTracks = [
 ];
 
 const credentials = [
-  'Project Management Professional (PMP)',
-  'Professional Scrum Master I (PSM I)',
-  'ITIL v3 Foundation',
-  'Postgraduate qualification in .NET Systems Architecture with Azure',
-  'MBA in Project Management with PMI Practices',
-  'BSc in IT Management',
+  { id: 'pmp', title: 'Project Management Professional (PMP)', image: '/learning/pmp.png', preview: '/learning/previews/pmp.jpg' },
+  { id: 'psm1', title: 'Professional Scrum Master I (PSM I)', image: '/learning/psm1.png', preview: '/learning/previews/psm1.jpg' },
+  { id: 'itil', title: 'ITIL v3 Foundation', image: '/learning/itil.png', preview: '/learning/previews/itil.jpg' },
+  { id: 'fiappos', title: 'Postgraduate qualification in .NET Systems Architecture with Azure', image: '/learning/fiappos.png', preview: '/learning/previews/fiappos.jpg' },
+  { id: 'fiapmba', title: 'MBA in Project Management with PMI Practices', image: '/learning/fiapmba.png', preview: '/learning/previews/fiapmba.jpg' },
+  { id: 'fiapexecutive', title: 'Executive Program of Singularity University', image: '/learning/fiapexecutive.png', preview: '/learning/previews/fiapexecutive.jpg' },
+  { id: 'bsc', title: 'BSc in IT Management' },
+];
+
+const additionalCertificates = [
+  {
+    id: 'plidab1',
+    title: 'Plida B1 certificate',
+    group: 'ITALIAN',
+    image: '/learning/plidab1.png',
+    preview: '/learning/previews/plidab1.jpg',
+  },
+  {
+    id: 'cs50x',
+    title: 'HarvardX/edX - CS50x: Introduction to Computer Science',
+    group: 'TECHNICAL COURSES',
+    image: '/learning/CS50x.png',
+    preview: '/learning/previews/CS50x.jpg',
+  },
+  {
+    id: 'constructorbootcamp',
+    title: 'Constructor Academy Full-Stack Bootcamp',
+    group: 'TECHNICAL COURSES',
+    image: '/learning/constructorbootcamp.png',
+    preview: '/learning/previews/constructorbootcamp.jpg',
+  },
+];
+
+const certificateImages = [
+  ...credentials.filter((credential) => credential.image),
+  ...additionalCertificates,
 ];
 
 function ArrowIcon() {
@@ -272,11 +302,27 @@ function App() {
               <p className="section-kicker">CREDENTIALS & CONTINUOUS LEARNING</p>
               <h2 id="credentials-title">Learning, applied<span>.</span></h2>
             </div>
-            <p className="section-intro">A curated selection of formal qualifications and ongoing learning. Supporting certificates can be linked here.</p>
+            <p className="section-intro">A curated selection of formal qualifications and ongoing learning. Select a certificate to view it here.</p>
           </div>
           <div className="credentials-layout">
             <div className="credential-list" aria-label="Formal qualifications and certifications">
-              {credentials.map((credential) => <div className="credential-row" key={credential}><span className="credential-check">✓</span>{credential}</div>)}
+              {credentials.map((credential) => (
+                <div className="credential-row" key={credential.id}>
+                  <span className="credential-check" aria-hidden="true">✓</span>
+                  <span className="credential-title">{credential.title}</span>
+                  {credential.image && (
+                    <a
+                      className="credential-preview"
+                      href={credential.image}
+                      data-certificate-dialog={`certificate-${credential.id}`}
+                      aria-label={`View certificate: ${credential.title}`}
+                    >
+                      <img src={credential.preview} alt="" loading="lazy" draggable="false" />
+                      <span>View</span>
+                    </a>
+                  )}
+                </div>
+              ))}
             </div>
             <aside className="learning-panel">
               <p className="panel-label">ADDITIONAL LEARNING</p>
@@ -286,11 +332,52 @@ function App() {
                 <p>Intensive course certificates · A1.1, A1.2, A2.1, A2.2, B1.1</p>
               </div>
               <div className="learning-group">
+                <span>ITALIAN</span>
+                {additionalCertificates.filter((certificate) => certificate.group === 'ITALIAN').map((certificate) => (
+                  <div className="learning-certificate" key={certificate.id}>
+                    <p>{certificate.title}</p>
+                    <a
+                      className="credential-preview"
+                      href={certificate.image}
+                      data-certificate-dialog={`certificate-${certificate.id}`}
+                      aria-label={`View certificate: ${certificate.title}`}
+                    >
+                      <img src={certificate.preview} alt="" loading="lazy" draggable="false" />
+                      <span>View</span>
+                    </a>
+                  </div>
+                ))}
+              </div>
+              <div className="learning-group">
                 <span>TECHNICAL COURSES</span>
+                {additionalCertificates.filter((certificate) => certificate.group === 'TECHNICAL COURSES').map((certificate) => (
+                  <div className="learning-certificate" key={certificate.id}>
+                    <p>{certificate.title}</p>
+                    <a
+                      className="credential-preview"
+                      href={certificate.image}
+                      data-certificate-dialog={`certificate-${certificate.id}`}
+                      aria-label={`View certificate: ${certificate.title}`}
+                    >
+                      <img src={certificate.preview} alt="" loading="lazy" draggable="false" />
+                      <span>View</span>
+                    </a>
+                  </div>
+                ))}
                 <p>Selected Balta.io courses, grouped with certificate links</p>
               </div>
-              <p className="pending-note">Course names and certificate links to be confirmed</p>
             </aside>
+          </div>
+          <div className="certificate-viewers" aria-label="Certificate images">
+            {certificateImages.map((credential) => (
+              <dialog className="certificate-viewer" id={`certificate-${credential.id}`} key={credential.id} aria-labelledby={`certificate-title-${credential.id}`}>
+                <div className="certificate-viewer-panel">
+                  <button className="certificate-viewer-close" type="button" data-certificate-close aria-label="Close certificate viewer">×</button>
+                  <h3 id={`certificate-title-${credential.id}`}>{credential.title}</h3>
+                  <img className="certificate-document" src={credential.image} alt={`${credential.title} credential image`} draggable="false" loading="lazy" />
+                </div>
+              </dialog>
+            ))}
           </div>
         </section>
 

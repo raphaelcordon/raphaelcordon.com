@@ -16,7 +16,7 @@ npm run build
 npm run preview
 ```
 
-The build renders the React page to static HTML in `dist/`; the public page does not ship a JavaScript runtime because its interactions are standard links and CSS. Azure Static Web Apps can publish this folder; the deployment workflow can be added once the repository and Azure app are ready. The output folder follows Vite's standard static deployment layout.
+The build renders the React page to static HTML in `dist/` and removes the React client bundle. A small inline script handles the certificate image viewers and discourages casual image saving; the rest of the page uses standard links and CSS. Azure Static Web Apps can publish this folder; the output folder follows Vite's standard static deployment layout.
 
 ## Content and assets to confirm before publication
 

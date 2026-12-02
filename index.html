@@ -36,6 +36,49 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      document.addEventListener('click', (event) => {
+        const preview = event.target instanceof Element
+          ? event.target.closest('[data-certificate-dialog]')
+          : null;
+
+        if (preview) {
+          const dialog = document.getElementById(preview.dataset.certificateDialog);
+          if (dialog && typeof dialog.showModal === 'function' && !dialog.open) {
+            event.preventDefault();
+            dialog.showModal();
+            dialog.querySelector('.certificate-viewer-close')?.focus();
+          }
+        }
+
+        const closeButton = event.target instanceof Element
+          ? event.target.closest('[data-certificate-close]')
+          : null;
+        if (closeButton) closeButton.closest('dialog')?.close();
+
+        if (event.target instanceof Element && event.target.matches('dialog.certificate-viewer')) {
+          event.target.close();
+        }
+      });
+
+      document.addEventListener('close', (event) => {
+        const dialog = event.target;
+        if (!(dialog instanceof Element) || !dialog.matches('dialog.certificate-viewer')) return;
+        document.querySelector(`[data-certificate-dialog="${dialog.id}"]`)?.focus();
+      }, true);
+
+      document.addEventListener('contextmenu', (event) => {
+        if (event.target instanceof Element && event.target.closest('.credential-preview, .certificate-document')) {
+          event.preventDefault();
+        }
+      });
+
+      document.addEventListener('dragstart', (event) => {
+        if (event.target instanceof Element && event.target.closest('.credential-preview, .certificate-document')) {
+          event.preventDefault();
+        }
+      });
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
