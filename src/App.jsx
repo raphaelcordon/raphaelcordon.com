@@ -6,17 +6,19 @@ const profileLinks = {
 const strengths = [
   {
     number: '01',
+    backgroundImage: '/strengths/project-delivery-bg.jpg',
     eyebrow: 'PROJECT & TECHNICAL DELIVERY',
     title: 'Turning complex work into coordinated delivery.',
     text: 'More than a decade leading IT projects across software, data, infrastructure, governance, and cross-functional teams.',
-    detail: 'PMP · PSM I · Agile and hybrid delivery',
+    detail: 'MBA · PMP · PSM I · Agile and hybrid delivery · Business-Technical bridge' ,
   },
   {
     number: '02',
+    backgroundImage: '/strengths/software-development-bg.jpg',
     eyebrow: 'SOFTWARE DEVELOPMENT',
     title: 'Building maintainable software with delivery context.',
     text: 'Hands-on .NET engineering experience, with ownership across requirements, integrations, databases, deployment, and operations.',
-    detail: 'C# · ASP.NET Core · PostgreSQL · Docker',
+    detail: 'C# · ASP.NET Core · SQL Databases · Docker · Full Stack',
   },
 ];
 
@@ -30,7 +32,7 @@ const career = [
   {
     period: '2021–2023',
     title: 'Project Manager',
-    organization: 'Olympic Committee · Lausanne',
+    organization: 'Olympic Committee · Switzerland',
     description: 'Business–IT delivery across data, platform, governance, and cross-functional initiatives.',
   },
   {
@@ -43,7 +45,7 @@ const career = [
     period: '2010–2016',
     title: 'IT Project Management and Consulting',
     organization: 'Brazil',
-    description: 'Project, programme, PMO, infrastructure, and IT service work across large enterprise environments.',
+    description: 'Project, Programme, PMO, infrastructure, and IT service work across large enterprise environments.',
   },
 ];
 
@@ -56,6 +58,14 @@ const projects = [
     thumbnail: '/projects/gradivo-logo.png',
     technologies: ['ASP.NET Core', '.NET', 'PostgreSQL', 'Docker', 'NGinx', 'VPS'],
   },
+  {
+    name: 'RaphaelCordon.com',
+    type: 'LIVE PORTFOLIO',
+    description: 'A statically rendered React portfolio, deployed on Azure Static Web Apps, showcasing my experience in IT project delivery and software development.',
+    url: 'https://raphaelcordon.com',
+    thumbnail: '/projects/raphaelcordon-portfolio.png',
+    technologies: ['React', 'Vite', 'Azure'],
+  }
 ];
 
 const evidenceTracks = [
@@ -156,11 +166,14 @@ function App() {
 
         <section className="track-grid" aria-label="Professional focus areas">
           {strengths.map((track) => (
-            <article className="track-card" key={track.number}>
+            <article
+              className="track-card"
+              key={track.number}
+              style={{ '--track-image': `url("${track.backgroundImage}")` }}
+            >
               <div className="track-topline">
                 <span className="track-number">{track.number}</span>
                 <span className="track-eyebrow">{track.eyebrow}</span>
-                <span className="track-arrow" aria-hidden="true">↗</span>
               </div>
               <h2>{track.title}</h2>
               <p>{track.text}</p>
