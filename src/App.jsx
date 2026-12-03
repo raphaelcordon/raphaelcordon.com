@@ -117,6 +117,13 @@ const credentials = [
 
 const additionalCertificates = [
   {
+    id: 'german-b1-1',
+    title: 'German intensive course · B1.1',
+    group: 'GERMAN',
+    image: '/learning/DE-B1.1.png',
+    preview: '/learning/previews/de-b1.1.jpg',
+  },
+  {
     id: 'plidab1',
     title: 'Plida B1 certificate',
     group: 'ITALIAN',
@@ -139,13 +146,131 @@ const additionalCertificates = [
   },
 ];
 
+const shortCourses = [
+  {
+    id: 'fiap-blockchain-advanced',
+    title: 'Blockchain advanced',
+    provider: 'FIAP',
+    image: '/learning/fiap_blockchain_advanced.png',
+    preview: '/learning/previews/fiap-blockchain-advanced.jpg',
+  },
+  {
+    id: 'balta-csharp-fundamentals',
+    title: 'C# Fundamentals',
+    provider: 'Balta.io',
+    image: '/learning/balta/certificado-7A4BE7BA3E68F263_page_1.png',
+    preview: '/learning/previews/balta/csharp-fundamentals.jpg',
+  },
+  {
+    id: 'balta-dotnet-developer-fundamentals',
+    title: '.NET Developer Fundamentals',
+    provider: 'Balta.io',
+    image: '/learning/balta/certificado-0AC709A36794003F_page_1.png',
+    preview: '/learning/previews/balta/dotnet-developer-fundamentals.jpg',
+  },
+  {
+    id: 'balta-oop-fundamentals',
+    title: 'Object-Oriented Programming Fundamentals',
+    provider: 'Balta.io',
+    image: '/learning/balta/certificado-384FE62F08E573A8_page_1.png',
+    preview: '/learning/previews/balta/oop-fundamentals.jpg',
+  },
+  {
+    id: 'balta-sql-server-fundamentals',
+    title: 'SQL Server Fundamentals',
+    provider: 'Balta.io',
+    image: '/learning/balta/certificado-2048C45DA24AC002_page_1.png',
+    preview: '/learning/previews/balta/sql-server-fundamentals.jpg',
+  },
+  {
+    id: 'balta-entity-framework-fundamentals',
+    title: 'Entity Framework Fundamentals',
+    image: '/learning/balta/certificado-9A90CE2BCE046FBC_page_1.png',
+    preview: '/learning/previews/balta/entity-framework-fundamentals.jpg',
+    provider: 'Balta.io',
+  },
+  {
+    id: 'balta-data-access-dapper',
+    title: 'Data Access with .NET, C#, Dapper, and SQL',
+    provider: 'Balta.io',
+    image: '/learning/balta/certificado-DD5C3A84F1113981_page_1.png',
+    preview: '/learning/previews/balta/data-access-dapper.jpg',
+  },
+  {
+    id: 'balta-blazor-server-fundamentals',
+    title: 'Blazor Server Fundamentals',
+    provider: 'Balta.io',
+    image: '/learning/balta/certificado-4687E0D574C24AEC_page_1.png',
+    preview: '/learning/previews/balta/blazor-server-fundamentals.jpg',
+  },
+  {
+    id: 'alura-agile-manager',
+    title: 'Agile Manager - Agile Methodology',
+    provider: 'Alura',
+    image: '/learning/alura/Alura_Agile_Metodology_page_1.png',
+    pages: [
+      '/learning/alura/Alura_Agile_Metodology_page_1.png',
+      '/learning/alura/Alura_Agile_Metodology_page_2.png',
+    ],
+    preview: '/learning/previews/alura/agile-manager.jpg',
+  },
+  {
+    id: 'alura-csharp-oop',
+    title: 'C# and Object Oriented programming',
+    provider: 'Alura',
+    image: '/learning/alura/Alura_C%23andOOP_page_1.png',
+    pages: [
+      '/learning/alura/Alura_CsharpandOOP_page_1.png',
+      '/learning/alura/Alura_CsharpandOOP_page_2.png',
+    ],
+    preview: '/learning/previews/alura/csharp-oop.jpg',
+  },
+  {
+    id: 'alura-dotnet6-relating-entities',
+    title: '.NET 6: Relating Entities',
+    provider: 'Alura',
+    image: '/learning/alura/Alura_.NET_%20Relating_Entities_page_1.png',
+    pages: [
+      '/learning/alura/Alura_.NET_%20Relating_Entities_page_1.png',
+      '/learning/alura/Alura_.NET_%20Relating_Entities_page_2.png',
+    ],
+    preview: '/learning/previews/alura/dotnet6-relating-entities.jpg',
+  },
+  {
+    id: 'alura-dotnet6-identity',
+    title: '.NET 6 and Identity: Implementing User Control',
+    provider: 'Alura',
+    image: '/learning/alura/Alura_.NET6_Identity_page_1.png',
+    pages: [
+      '/learning/alura/Alura_.NET6_Identity_page_1.png',
+      '/learning/alura/Alura_.NET6_Identity_page_2.png',
+    ],
+    preview: '/learning/previews/alura/dotnet6-identity.jpg',
+  },
+];
+
 const certificateImages = [
   ...credentials.filter((credential) => credential.image),
   ...additionalCertificates,
+  ...shortCourses.filter((course) => course.image),
 ];
 
 function ArrowIcon() {
   return <span aria-hidden="true" className="arrow-icon">↗</span>;
+}
+
+function CertificatePreview({ certificate }) {
+  return (
+    <a
+      className="credential-preview"
+      href={certificate.image}
+      data-certificate-dialog={`certificate-${certificate.id}`}
+      aria-label={`View certificate: ${certificate.title}`}
+    >
+      <img src={certificate.preview} alt="" loading="lazy" draggable="false" />
+      <span>View</span>
+    </a>
+  );
 }
 
 function ProjectThumbnail({ project }) {
@@ -329,22 +454,17 @@ function App() {
               <h3>Small steps, consistent progress.</h3>
               <div className="learning-group">
                 <span>GERMAN</span>
-                <p>Intensive course certificates · A1.1, A1.2, A2.1, A2.2, B1.1</p>
+                <div className="learning-certificate">
+                  <p>Intensive course certificates · B1.1, A2.2, A2.1, A1.2, A1.1</p>
+                  <CertificatePreview certificate={additionalCertificates.find((certificate) => certificate.id === 'german-b1-1')} />
+                </div>
               </div>
               <div className="learning-group">
                 <span>ITALIAN</span>
                 {additionalCertificates.filter((certificate) => certificate.group === 'ITALIAN').map((certificate) => (
                   <div className="learning-certificate" key={certificate.id}>
                     <p>{certificate.title}</p>
-                    <a
-                      className="credential-preview"
-                      href={certificate.image}
-                      data-certificate-dialog={`certificate-${certificate.id}`}
-                      aria-label={`View certificate: ${certificate.title}`}
-                    >
-                      <img src={certificate.preview} alt="" loading="lazy" draggable="false" />
-                      <span>View</span>
-                    </a>
+                    <CertificatePreview certificate={certificate} />
                   </div>
                 ))}
               </div>
@@ -353,18 +473,29 @@ function App() {
                 {additionalCertificates.filter((certificate) => certificate.group === 'TECHNICAL COURSES').map((certificate) => (
                   <div className="learning-certificate" key={certificate.id}>
                     <p>{certificate.title}</p>
-                    <a
-                      className="credential-preview"
-                      href={certificate.image}
-                      data-certificate-dialog={`certificate-${certificate.id}`}
-                      aria-label={`View certificate: ${certificate.title}`}
-                    >
-                      <img src={certificate.preview} alt="" loading="lazy" draggable="false" />
-                      <span>View</span>
-                    </a>
+                    <CertificatePreview certificate={certificate} />
                   </div>
                 ))}
-                <p>Selected Balta.io courses, grouped with certificate links</p>
+                <details className="learning-course-disclosure">
+                  <summary>
+                    <span>Short courses</span>
+                    <span className="learning-course-count">{shortCourses.length}</span>
+                    <span className="learning-course-toggle" aria-hidden="true">+</span>
+                  </summary>
+                  <div className="learning-course-content">
+                    {['Balta.io', 'Alura', 'FIAP'].map((provider) => (
+                      <div className="learning-course-provider" key={provider}>
+                        <h4>{provider}</h4>
+                        {shortCourses.filter((course) => course.provider === provider).map((course) => (
+                          <div className="learning-certificate" key={course.id}>
+                            <p>{course.title}</p>
+                            {course.image && <CertificatePreview certificate={course} />}
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </details>
               </div>
             </aside>
           </div>
@@ -374,7 +505,16 @@ function App() {
                 <div className="certificate-viewer-panel">
                   <button className="certificate-viewer-close" type="button" data-certificate-close aria-label="Close certificate viewer">×</button>
                   <h3 id={`certificate-title-${credential.id}`}>{credential.title}</h3>
-                  <img className="certificate-document" src={credential.image} alt={`${credential.title} credential image`} draggable="false" loading="lazy" />
+                  {(credential.pages || [credential.image]).map((page, index) => (
+                    <img
+                      className="certificate-document"
+                      key={page}
+                      src={page}
+                      alt={`${credential.title} credential${credential.pages ? `, page ${index + 1}` : ''}`}
+                      draggable="false"
+                      loading="lazy"
+                    />
+                  ))}
                 </div>
               </dialog>
             ))}

@@ -862,6 +862,7 @@ a:hover .arrow-icon {
   gap: 15px;
   width: min(100%, 1120px);
   max-height: calc(100dvh - 48px);
+  overflow-y: auto;
   margin: 0 auto;
   padding: 20px;
   border: 1px solid rgba(115, 200, 255, 0.24);
@@ -961,6 +962,80 @@ a:hover .arrow-icon {
 
 .learning-certificate p {
   margin: 7px 0;
+}
+
+.learning-course-disclosure {
+  overflow: hidden;
+  margin-top: 14px;
+  border: 1px solid rgba(115, 200, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(4, 11, 18, 0.24);
+}
+
+.learning-course-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 47px;
+  padding: 0 13px;
+  color: #d7e2eb;
+  cursor: pointer;
+  font-size: 0.75rem;
+  list-style: none;
+}
+
+.learning-course-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.learning-course-disclosure > summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.learning-course-count {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(115, 200, 255, 0.12);
+  color: var(--blue);
+  font-size: 0.62rem;
+}
+
+.learning-course-toggle {
+  margin-left: auto;
+  color: var(--blue);
+  font-size: 1.1rem;
+  transition: transform 180ms ease;
+}
+
+.learning-course-disclosure[open] > summary {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.learning-course-disclosure[open] .learning-course-toggle {
+  transform: rotate(45deg);
+}
+
+.learning-course-content {
+  padding: 2px 13px 9px;
+}
+
+.learning-course-provider + .learning-course-provider {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.learning-course-provider h4 {
+  margin: 8px 0 4px;
+  color: #8fcdf2;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .pending-note {
