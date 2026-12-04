@@ -64,7 +64,7 @@ const projects = [
     description: 'A statically rendered React portfolio, deployed on Azure Static Web Apps, showcasing my experience in IT project delivery and software development.',
     url: 'https://raphaelcordon.com',
     thumbnail: '/projects/raphaelcordon-portfolio.png',
-    technologies: ['React', 'Vite', 'Azure'],
+    technologies: ['React', 'Vite', 'Azure', 'Github Actions'],
   }
 ];
 
@@ -75,12 +75,40 @@ const evidenceTracks = [
     title: 'Project & technical delivery',
     examples: [
       {
-        title: 'E-commerce platform integration',
-        text: 'Defined integration requirements across e-commerce, media, and internal platforms, with the consumer experience in view.',
+        organization: 'OLYMPIC COMMITTEE · SWITZERLAND',
+        title: 'Paris 2024 data integration',
+        text: 'Coordinated the consolidation of user databases ahead of Paris 2024 ticket sales, bringing business, legal and technical stakeholders together to resolve data governance and integration requirements. Delivered the agreed scope on schedule following six months of cross-functional coordination.',
+        tags: ['Complex delivery', 'Data integration', 'Stakeholder alignment'],
       },
       {
-        title: 'Coordinated releases and quality',
-        text: 'Aligned providers and partners through beta and production releases, quality assurance, and related business processes.',
+        organization: 'OLYMPIC COMMITTEE · SWITZERLAND',
+        title: 'GDPR process transformation',
+        text: 'Redesigned the Data Subject Access Request (DSAR) process through workshops, process mapping, automation and system integration. Reduced the need for manual intervention in over 75% of requests, addressing compliance risks and establishing a documented improvement roadmap.',
+        tags: ['75%+ reduction in manual intervention', 'Compliance', 'Process improvement'],
+      },
+      {
+        organization: 'BOYLESPORTS · IRELAND',
+        title: 'Software and hardware integration at retail scale',
+        text: 'Led a loyalty-card implementation within a nationwide retail network of approximately 250 shops, coordinating hardware selection, card readers, shop tills, web and CRM development, testing, deployment and staff training. Combined Scrum and Waterfall to align iterative software development with physical rollout.',
+        tags: ['Retail technology', 'Hardware integration', 'Hybrid delivery'],
+      },
+      {
+        organization: 'BOYLESPORTS · IRELAND',
+        title: 'Engineering delivery under fixed deadlines',
+        text: 'Coordinated software delivery in an event-driven sports betting environment, balancing business commitments with engineering estimates, technical dependencies and release readiness. Negotiated scope, timelines and resources to maintain realistic delivery plans and protect critical operational deadlines.',
+        tags: ['Agile delivery', 'Negotiation', 'Technical dependencies'],
+      },
+      {
+        organization: 'CSC · BRAZIL',
+        title: 'Recovery of a complex ITSM implementation',
+        text: 'Replanned an enterprise ITSM rollout following scope expansion and stakeholder conflict. Reassessed technical debt, reprioritised requirements and negotiated an achievable MVP, preserving the original budget, delivery deadlines and key technical resources.',
+        tags: ['Project recovery', 'Conflict resolution', 'Consulting'],
+      },
+      {
+        organization: 'CONTAX · BRAZIL',
+        title: 'US$30 million programme management',
+        text: 'Developed the programme plan and board-level business case for a US$30 million investment. Following approval, coordinated 12 projects and nine project managers, establishing financial controls, governance standards, forecasts and executive reporting across multiple operational and technical disciplines.',
+        tags: ['US$30M', '12 projects', '9 project managers'],
       },
     ],
   },
@@ -90,16 +118,40 @@ const evidenceTracks = [
     title: 'Software development',
     examples: [
       {
-        title: 'Maintainable product solutions',
-        text: 'Looked beyond individual requests to understand the wider problem and propose solutions suited to long-term product development.',
+        organization: 'SEFIT · COMMERCIAL DEVELOPMENT',
+        title: 'From early-stage application to market readiness',
+        text: 'Helped evolve an existing medical/wellness platform into an integrated, production-oriented product. Modernised the .NET architecture, migrated the database to PostgreSQL and established automated testing, deployment controls, security measures and operational documentation in preparation for market launch.',
+        tags: ['C#', '.NET 10', 'PostgreSQL', 'Security', 'Automated testing'],
       },
       {
-        title: 'Improved platform operations',
-        text: 'Contributed to environment separation, database and deployment processes, recovery, monitoring, documentation, and operational controls.',
+        organization: 'SEFIT · COMMERCIAL DEVELOPMENT',
+        title: 'Standalone License Management platform',
+        text: 'Designed and developed a licensing platform covering customer, licence and application instance lifecycles, secure authentication and remote validation. Integrated asynchronous messaging, background workers, failure recovery and a Blazor WASM administration interface.',
+        tags: ['ASP.NET Core', 'Blazor WASM', 'RabbitMQ', 'PostgreSQL', 'JWT'],
       },
       {
-        title: 'End-to-end ownership',
-        text: 'Worked through unfamiliar technical areas and carried solutions from analysis through implementation, testing, and deployment.',
+        organization: 'SEFIT · COMMERCIAL DEVELOPMENT',
+        title: 'Virtual reality and physical device integration',
+        text: 'Extended a Unity application running on PICO VR headsets, implementing camera-based QR authentication and communication with backend services. Improved large-video delivery through resumable downloads, caching, background prefetching and device storage management.',
+        tags: ['Unity', 'C#', 'PICO VR', 'REST APIs', 'Device integration'],
+      },
+      {
+        organization: 'SEFIT · COMMERCIAL DEVELOPMENT',
+        title: 'Business autonomy through CMS architecture',
+        text: 'Challenged an initial request for a hardcoded Knowledge Base and proposed an Orchard Core CMS solution instead. Designed and implemented the integration, allowing business users to manage content independently without requiring software changes or developer intervention.',
+        tags: ['Orchard Core', '.NET', 'CMS', 'Product thinking'],
+      },
+      {
+        organization: 'GRADIVO · INDEPENDENT PRODUCT',
+        title: 'From product concept to deployed MVP',
+        text: 'Independently designed, developed and deployed Gradivo\'s MVP, taking ownership of product decisions, software architecture, authentication, data persistence, frontend development, email integration, cloud infrastructure and automated deployment.',
+        tags: ['ASP.NET Core', 'PostgreSQL', 'Docker', 'GitHub Actions', 'Linux'],
+      },
+      {
+        organization: 'BEESMART · CONSTRUCTOR ACADEMY',
+        title: 'Collaborative Python full-stack development',
+        text: 'Developed and deployed a full-stack application within a four-person team, applying DDD modelling concepts, REST API development, JWT authentication and role-based authorisation. The project included automated builds and containerised cloud deployment.',
+        tags: ['Python', 'Django REST Framework', 'React', 'GitLab CI/CD', 'DigitalOcean'],
       },
     ],
   },
@@ -398,7 +450,7 @@ function App() {
               <p className="section-kicker">OPTIONAL DETAIL</p>
               <h2 id="evidence-title">Selected evidence<span>.</span></h2>
             </div>
-            <p className="section-intro">Open a track for a few brief examples. The main experience flow stays above.</p>
+            <p className="section-intro">Selected examples of cross-functional delivery and hands-on engineering, grouped by track.</p>
           </div>
           <div className="evidence-switcher">
             {evidenceTracks.map((track) => (
@@ -406,13 +458,18 @@ function App() {
                 <summary>
                   <span className="evidence-number">{track.number}</span>
                   <span className="evidence-track-title">{track.title}</span>
+                  <span className="evidence-count">{track.examples.length} examples</span>
                   <span className="evidence-toggle" aria-hidden="true">+</span>
                 </summary>
                 <div className="evidence-examples">
                   {track.examples.map((example) => (
                     <article className="evidence-example" key={example.title}>
+                      <p className="evidence-organization">{example.organization}</p>
                       <h3>{example.title}</h3>
                       <p>{example.text}</p>
+                      <ul className="evidence-tags" aria-label="Highlights">
+                        {example.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                      </ul>
                     </article>
                   ))}
                 </div>

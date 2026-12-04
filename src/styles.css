@@ -430,6 +430,12 @@ a:hover .arrow-icon {
   font-weight: 500;
 }
 
+.evidence-count {
+  color: #8496a7;
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
 .evidence-toggle {
   color: var(--blue);
   font-size: 1.25rem;
@@ -446,27 +452,62 @@ a:hover .arrow-icon {
 
 .evidence-examples {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 0;
-  padding: 4px 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+  padding: 16px;
 }
 
 .evidence-example {
-  padding: 18px 15px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgba(123, 169, 202, 0.15);
+  border-radius: 8px;
+  background: rgba(5, 12, 19, 0.35);
+}
+
+.evidence-example .evidence-organization {
+  margin: 0 0 9px;
+  color: #7fbfe7;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
 }
 
 .evidence-example h3 {
   margin: 0;
   color: #dce6ee;
-  font-size: 0.86rem;
+  font-size: 0.94rem;
   font-weight: 500;
+  line-height: 1.4;
 }
 
 .evidence-example p {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   color: #9eacba;
   font-size: 0.78rem;
   line-height: 1.65;
+}
+
+.evidence-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 14px 0 0;
+  list-style: none;
+}
+
+.evidence-tags li {
+  padding: 4px 7px;
+  border: 1px solid rgba(115, 200, 255, 0.15);
+  border-radius: 4px;
+  background: rgba(115, 200, 255, 0.045);
+  color: #a9c9df;
+  font-size: 0.59rem;
+  line-height: 1.4;
 }
 
 .career-section {
