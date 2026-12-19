@@ -187,6 +187,10 @@ const additionalCertificates = [
     title: 'HarvardX/edX - CS50x: Introduction to Computer Science',
     group: 'TECHNICAL COURSES',
     image: '/learning/CS50x.png',
+    pages: [
+      '/learning/CS50x.png',
+      '/learning/CS50xVerified2026.png'
+    ],
     preview: '/learning/previews/CS50x.jpg',
   },
   {
